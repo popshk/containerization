@@ -1,0 +1,4 @@
+FROM sample-app:dockerfile-method
+
+ENTRYPOINT ["python", "GraphAnalysis.py"]
+CMD ["obj_dependency_data.csv"]

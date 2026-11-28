@@ -1,0 +1,74 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 526B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:bookworm-20261123-slim
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/golang:1.25.14-bookworm
+#3 DONE 1.0s
+
+#2 [internal] load metadata for docker.io/library/debian:bookworm-20261123-slim
+#2 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 65B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/3] FROM docker.io/library/debian:bookworm-20261123-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#5 resolve docker.io/library/debian:bookworm-20261123-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.0s done
+#5 DONE 0.0s
+
+#6 [build 1/5] FROM docker.io/library/golang:1.25.14-bookworm@sha256:3b4a11519ad929d1e1d261a12cff056f0c85b735253d7d861346b9c6f8b36437
+#6 resolve docker.io/library/golang:1.25.14-bookworm@sha256:3b4a11519ad929d1e1d261a12cff056f0c85b735253d7d861346b9c6f8b36437 0.0s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 54B done
+#7 DONE 0.0s
+
+#8 [build 2/5] WORKDIR /src
+#8 CACHED
+
+#9 [build 4/5] COPY *.go ./
+#9 CACHED
+
+#10 [build 5/5] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/notes .
+#10 CACHED
+
+#11 [stage-1 2/3] RUN groupadd --system --gid 10001 app     && useradd --system --uid 10001 --gid app --home-dir /data --no-create-home app     && mkdir -p /data     && chown app:app /data
+#11 CACHED
+
+#12 [build 3/5] COPY go.mod ./
+#12 CACHED
+
+#13 [stage-1 3/3] COPY --from=build /out/notes /usr/local/bin/notes
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:a4a8133d968dac79b6925ddc8448bf9d472c389b6aedcc44ae4ac18bec5f18c0 done
+#14 exporting config sha256:732e6b9cceac7342cc7521b1270eee5862bab795d3725fc8e434a719f2ef7ac0 done
+#14 exporting attestation manifest sha256:189f9628e2ab4f85524d81333dce350b34443bb952e764538af7e60f761c686f 0.1s done
+#14 exporting manifest list sha256:ad8d0150c0c2e611cf9fc81e19b770b7529cdaacbdb063447db7a7a0297029c7
+#14 exporting manifest list sha256:ad8d0150c0c2e611cf9fc81e19b770b7529cdaacbdb063447db7a7a0297029c7 0.0s done
+#14 naming to docker.io/library/containerization:1.0 done
+#14 unpacking to docker.io/library/containerization:1.0 0.0s done
+#14 DONE 0.2s
+---- image ----
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+containerization:1.0   ad8d0150c0c2        122MB         30.9MB        
+---- history (final image has no Go toolchain) ----
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+ad8d0150c0c2   4 minutes ago   CMD ["serve"]                                   0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago   ENTRYPOINT ["notes"]                            0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago   EXPOSE [8080/tcp]                               0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago   USER app                                        0B        buildkit.dockerfile.v0
+<missing>      4 minutes ago   COPY /out/notes /usr/local/bin/notes # build…   6.1MB     buildkit.dockerfile.v0
+<missing>      5 minutes ago   RUN /bin/sh -c groupadd --system --gid 10001…   45.1kB    buildkit.dockerfile.v0
+<missing>      5 days ago      # debian.sh --arch 'amd64' out/ 'bookworm' '…   85.3MB    debuerreotype 0.17
+---- smoke ----
+(empty)

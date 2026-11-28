@@ -1,0 +1,21 @@
+5be2b22fc94d700bcf81961f307868fdd56ffb9ede6df6fcfc2ce26e141201d3
+0020766d497c0a325d2e9ecf809805a7998b9bfbd8dcf023ff13ffb0ee787cf5
+d66f22276d2507e9d0037db65ff22b3c901f7be4d4d7d189424d86d80fbf5b6f
+waiting for both containers
+HTTP 200
+ok notes-a
+HTTP 200
+ok notes-b
+---- container on hw-net reaches notes-a by DNS name ----
+HTTP 200
+ok notes-a
+---- same name is not visible on the default bridge ----
+Get "http://notes-a:8080/health": dial tcp: lookup notes-a on 192.168.65.7:53: no such host
+OK: notes-a has no DNS name outside hw-net
+---- network members ----
+notes-a 172.20.0.2/16
+notes-b 172.20.0.3/16
+
+CONTAINER ID   IMAGE                  COMMAND         CREATED         STATUS         PORTS      NAMES
+d66f22276d25   containerization:1.0   "notes serve"   8 seconds ago   Up 7 seconds   8080/tcp   notes-b
+0020766d497c   containerization:1.0   "notes serve"   9 seconds ago   Up 8 seconds   8080/tcp   notes-a

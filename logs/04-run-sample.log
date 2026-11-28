@@ -1,0 +1,61 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 930B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 57B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 113B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] RUN groupadd -r webservice && useradd --no-log-init -r -g webservice webservice
+#7 CACHED
+
+#8 [4/5] RUN pip install networkx dash plotly
+#8 CACHED
+
+#9 [5/5] COPY . .
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:3c3f6f97d485be5cd813fa6aec12767d56fe8ee3e8180f2682f6d602db438104 done
+#10 exporting config sha256:aab7b916d95a19c2cf846fe2748f08455a6a53875bf64841764c3909084857aa done
+#10 exporting attestation manifest sha256:bad2217a0a3be4f1d5bce7a80c2fc962372d7b3a9cf034fdaf5dce854d752e33 0.0s done
+#10 exporting manifest list sha256:bcd9a6eb7ccf797480419fa163bed970ee82cdda1de3b7c8c1f1265405c02752 0.0s done
+#10 naming to docker.io/library/sample-app:dockerfile-method done
+#10 unpacking to docker.io/library/sample-app:dockerfile-method
+#10 unpacking to docker.io/library/sample-app:dockerfile-method 0.0s done
+#10 DONE 0.2s
+32d339185eb429e1827b066d3cae7a4633264b258fba51567870212d24822df5
+waiting for http://127.0.0.1:8050
+curl: (56) Recv failure: Connection reset by peer
+CONTAINER ID   IMAGE                          COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+32d339185eb4   sample-app:dockerfile-method   "python GraphAnalysi…"   4 seconds ago   Up 3 seconds   0.0.0.0:8050->8050/tcp, [::]:8050->8050/tcp   sample-default
+---- logs ----
+Dash is running on http://0.0.0.0:8050/
+
+ * Serving Flask app 'GraphAnalysis'
+ * Debug mode: on
+---- layout nodes from the image csv ----
+DATAMART*D_PRODUCT*TABLE
+DATAMART*F_ORDERS*TABLE
+DATAMART*V_AGG_ORDERS*VIEW
+DATAMART*V_D_PRODUCT*VIEW
+STAGE*TABLE_1*TABLE
+STAGE*TABLE_2*TABLE
+task 4 ready: http://127.0.0.1:8050
